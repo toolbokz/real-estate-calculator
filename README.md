@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Real Estate Calculator (public)
 
-## Getting Started
+This is a stand-alone, single-brand calculator application. Embedding, SDK redistribution, scraping, resale, and white-labelling are prohibited, but all calculator features are publicly accessible without login.
 
-First, run the development server:
+### Features
+- Country rules layer (NZ/AU/US) with LVR, stamp duty, and property tax helpers.
+- Plugin-style calculators: mortgage, rent vs buy, investment yield, cashflow & cap rate, refinance/extra repayment.
+- AI/PDF hooks stubbed for later integration (Vercel AI SDK, serverless PDF).
 
+### Architecture
+- **Framework**: Next.js App Router (React 19, TS). Static prerender; no auth, billing, or middleware.
+- **UI system**: Tailwind v4 via `@import "tailwindcss"` plus lightweight UI primitives in `src/components/ui`.
+- **Calculators**: Zod schemas + typed registry; amortization/schedules in `src/lib/calculations`.
+- **Country layer**: `src/lib/country-rules.ts` and NZ helpers (`src/lib/nz/*`) for LVR presets, bright-line, Healthy Homes costs.
+- **PDF/AI**: Stubs only; safe no-ops that return placeholder responses.
+
+### Calculators covered
+- Mortgage (LVR caps, PMI for US, taxes toggle)
+- Rent vs Buy (rent growth vs ownership stack)
+- Investment Yield (gross/net yield, cap rate, cash-on-cash)
+- Cashflow & Cap Rate (NOI, DSCR, management/maintenance toggles)
+- Refinance / Extra Repay (term and interest savings)
+
+### Running locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev -- --hostname 0.0.0.0 --port 3000
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Getting Started
+```bash
+npm install
+npm run dev
+# open http://localhost:3000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Key Files
+- Country rules: src/lib/country-rules.ts
+- Calculators + registry: src/lib/calculators/*
+- AI stub: src/lib/ai/insights.ts
+- PDF stub: src/lib/pdf/reports.ts
+- UI: src/app/page.tsx
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Build & deploy
+- Build: `npm run build` (Turbopack)
+- Start production: `npm run start`
+- Output is static (prerendered `/`); no server routes remain after auth/Stripe removal.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Next Steps
+- Integrate a PDF renderer if needed.
+- Add persistence for scenarios if desired (currently ephemeral).
+# real-estate-calculator
